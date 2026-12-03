@@ -54,9 +54,8 @@ namespace Kairo.SaveLoad
 
                 File.Move(temporaryPath, path);
 
-                if (File.Exists(backupPath))
-                    File.Delete(backupPath);
-
+                // O backup é mantido após a gravação para permitir recuperação
+                // caso o arquivo principal seja corrompido posteriormente.
                 return true;
             }
             catch (Exception exception)

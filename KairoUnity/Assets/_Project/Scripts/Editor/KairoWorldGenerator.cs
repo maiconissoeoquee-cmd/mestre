@@ -105,7 +105,7 @@ namespace Kairo.EditorTools
 
             GameObject target = new GameObject("Camera_Focus");
             target.transform.SetParent(player.transform);
-            target.transform.localPosition = new Vector3(0f, 1.15f, 0f);
+            target.transform.localPosition = new Vector3(0f, 0.65f, 0f);
 
             GameObject cameraObject = new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
@@ -313,6 +313,7 @@ namespace Kairo.EditorTools
             scaler.matchWidthOrHeight = 0.5f;
 
             GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            eventSystem.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
 
             RectTransform joystickRoot = CreateImage("Joystick_Fundo", canvasObject.transform,
                 new Vector2(0.14f, 0.16f), new Vector2(235f, 235f),
