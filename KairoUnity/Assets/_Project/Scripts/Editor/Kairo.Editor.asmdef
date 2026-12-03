@@ -2,7 +2,8 @@
   "name": "Kairo.Editor",
   "rootNamespace": "Kairo.EditorTools",
   "references": [
-    "Kairo.Runtime"
+    "Kairo.Runtime",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [
     "Editor"
