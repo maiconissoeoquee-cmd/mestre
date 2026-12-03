@@ -5,6 +5,12 @@ namespace Kairo.Core
     /// <summary>Eventos globais pequenos e tipados. Sistemas publicam fatos; consumidores reagem.</summary>
     public static class GameEvents
     {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetOnSubsystemRegistration()
+        {
+            Reset();
+        }
+
         public static event Action<GameState, GameState> StateChanged;
         public static event Action<int> SaveRequested;
         public static event Action<int, bool, string> SaveFinished;

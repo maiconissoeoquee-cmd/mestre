@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -27,6 +28,7 @@ namespace Kairo.EditorTools
         public static void GenerateHoshimura()
         {
             EnsureFolders();
+            KairoProjectSetup.EnsureUrpPipeline();
             AssetDatabase.Refresh();
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -99,6 +101,7 @@ namespace Kairo.EditorTools
 
             PlayerInputReader input = player.AddComponent<PlayerInputReader>();
             PlayerController playerController = player.AddComponent<PlayerController>();
+            player.AddComponent<PlayerMeleeAttack>();
 
             GameObject target = new GameObject("Camera_Focus");
             target.transform.SetParent(player.transform);
@@ -309,7 +312,7 @@ namespace Kairo.EditorTools
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
             RectTransform joystickRoot = CreateImage("Joystick_Fundo", canvasObject.transform,
                 new Vector2(0.14f, 0.16f), new Vector2(235f, 235f),

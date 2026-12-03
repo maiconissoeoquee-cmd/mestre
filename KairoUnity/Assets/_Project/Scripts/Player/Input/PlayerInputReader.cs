@@ -133,13 +133,13 @@ namespace Kairo.Player
             attackAction = null;
         }
 
-        public Vector2 ConsumeLookDelta(out bool fromMouse)
+        public Vector2 ConsumeLookDelta(out bool fromMouse, out Vector2 touchDelta)
         {
             fromMouse = IsMouseLook;
             Vector2 actionValue = lookAction != null ? lookAction.ReadValue<Vector2>() : Vector2.zero;
-            Vector2 result = actionValue + virtualLook;
+            touchDelta = virtualLook;
             virtualLook = Vector2.zero;
-            return result;
+            return actionValue;
         }
 
         public bool ConsumeJumpPressed()

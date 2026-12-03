@@ -3,6 +3,7 @@
   "rootNamespace": "Kairo.EditorTools",
   "references": [
     "Kairo.Runtime",
+    "Unity.InputSystem",
     "UnityEngine.UI"
   ],
   "includePlatforms": [
