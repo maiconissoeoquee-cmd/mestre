@@ -1,58 +1,56 @@
-# Gerar APK pelo GitHub Actions
+# Gerar o APK pelo GitHub Actions
 
-O workflow está em .github/workflows/android-apk.yml. Ele usa GameCI para abrir o projeto Unity 6.3 no runner do GitHub e compilar um APK Android ARM64.
+O GitHub Actions pode compilar o projeto Unity em nuvem. Você pode iniciar a execução e baixar o APK pelo navegador do celular; não precisa abrir o Editor no telefone.
 
-**O workflow ainda não foi executado.** Ele precisa da licença Unity Personal adicionada como GitHub Actions Secrets.
+## Pré-requisito obrigatório: licença Unity Personal
 
-## 1. Ativar licença Unity Personal
-1. Instale/abra Unity Hub e entre na sua conta Unity.
-2. Abra Preferences (ou Settings) > Licenses.
-3. Escolha Add > Get a free Personal license.
-4. Conclua a ativação.
-5. No Windows, localize C:\ProgramData\Unity\Unity_lic.ulf.
-6. Abra o arquivo com um editor de texto e copie o conteúdo completo. Não cole esse conteúdo no chat, em Issues, no README ou em arquivos do repositório.
+O GameCI exige a licença Personal ativada e as três credenciais da conta. A documentação oficial explica que a licença `.ulf` é criada ao ativar Unity Hub em um computador:
 
-Se usar outro sistema operacional, consulte a documentação GameCI para localizar o arquivo .ulf.
+https://game.ci/docs/github/activation/
 
-## 2. Guardar os três valores como Secrets
-Abra https://github.com/maiconissoeoquee-cmd/mestre/settings/secrets/actions
+1. Em um computador, entre no Unity Hub com a conta que será usada no CI.
+2. Abra Preferences/Settings > Licenses > Add e ative **Get a free Personal license**.
+3. Localize o arquivo `Unity_lic.ulf`.
+   - Windows: `C:\\ProgramData\\Unity\\Unity_lic.ulf`
+   - macOS: `/Library/Application Support/Unity/Unity_lic.ulf`
+   - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
+4. No GitHub, abra Settings > Secrets and variables > Actions.
+5. Crie os três Repository Secrets, sem publicar os valores:
+   - `UNITY_LICENSE`: conteúdo completo do arquivo `.ulf`.
+   - `UNITY_EMAIL`: e-mail da conta Unity.
+   - `UNITY_PASSWORD`: senha da conta Unity.
+6. Depois de copiar a licença, encerre a sessão do Unity Hub conforme a orientação atual do GameCI para liberar a licença local.
 
-Em Repository secrets, clique New repository secret e crie:
-- UNITY_LICENSE: conteúdo completo do arquivo .ulf.
-- UNITY_EMAIL: e-mail da conta Unity.
-- UNITY_PASSWORD: senha da conta Unity.
+**Importante:** não existe uma forma legítima de remover essa exigência apenas mudando o YAML. Não envie senha ou licença no chat, em commits, Issues ou arquivos públicos. O repositório é público; Actions Secrets são armazenados separadamente pelo GitHub.
 
-Os três valores ficam no cofre de Secrets do GitHub. Não os coloque no código, no workflow, nos logs ou em mensagens. Nunca envie senha ou arquivo de licença neste chat.
+Se você não tem acesso a um computador para ativar a licença Unity Personal, o workflow Unity não poderá concluir a build por enquanto. O restante do projeto e o APK continuam acessíveis pelo celular quando uma build válida for publicada.
 
-O GameCI usa as credenciais para reativar a licença dentro do ambiente de build. Leia a documentação oficial: https://game.ci/docs/github/activation/
+## Executar a build pelo telefone
 
-## 3. Executar a compilação
-1. Abra https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
-2. Clique em Run workflow.
-3. Selecione a branch main.
-4. Clique no botão verde Run workflow.
-5. Abra a execução iniciada para acompanhar os passos.
+1. Abra:
+   https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
+2. Toque em **Run workflow**, selecione `main` e confirme.
+3. Abra a execução mais recente. O passo **Build KAIRO Android ARM64 APK** só começa se a validação da licença passar.
+4. Quando finalizar com sucesso, baixe o artefato `KAIRO-Ecos-do-Ki-APK` em Artifacts.
+5. O workflow também publica o APK como um asset de GitHub Release:
+   https://github.com/maiconissoeoquee-cmd/mestre/releases
+6. No Android ARM64, baixe o arquivo `.apk` e instale. O Android poderá pedir autorização para instalar aplicativos dessa origem.
 
-A primeira execução baixa o Editor, pacotes e compila shaders. Pode levar vários minutos.
+## O que o workflow faz
 
-## 4. Baixar o APK
-Quando todos os passos ficarem verdes:
-1. Abra a execução concluída.
-2. Vá até Artifacts.
-3. Baixe KAIRO-Ecos-do-Ki-APK.
-4. Extraia o ZIP; dentro estará KAIRO-Ecos-do-Ki.apk.
-5. Transfira o APK para um Android ARM64 e instale para teste.
+- Usa `KairoUnity` como pasta do projeto.
+- Detecta a versão de Unity a partir de `ProjectSettings/ProjectVersion.txt`.
+- Compila Android ARM64 via IL2CPP com GameCI.
+- Executa `Kairo.EditorTools.KairoCIBuilder.BuildAndroid`.
+- Confere se o APK existe e não está vazio.
+- Publica o APK em Artifacts e em um Release com link estável para download.
 
-Esta é uma build de desenvolvimento/teste, não uma publicação pronta para Play Store. Para distribuição pública precisaremos configurar keystore de release, versão/código de versão, ícones, política de privacidade, testes e assinatura. O keystore e senhas devem ficar em Secrets e fora do Git.
+## Diagnóstico
 
-## 5. Se falhar
-- Falta Actions Secrets: crie os três nomes exatamente como aparecem acima.
-- Erro de licença Unity: confira se o .ulf pertence ao Editor ativado e siga a documentação GameCI.
-- Package Manager falhou: abra o log do job e revise Packages/manifest.json.
-- Erro de compilação C#: abra o log Unity/Console da execução e corrija o arquivo indicado.
-- APK não encontrado: confirme se KairoCIBuilder.BuildAndroid terminou com sucesso e se o Upload APK artifact encontrou o caminho.
+- **Secrets ausentes:** confirme os três nomes exatos no repositório.
+- **Falha de ativação:** confira se o arquivo `.ulf` pertence à conta informada e se a ativação Personal foi concluída no Unity Hub.
+- **Package Manager:** abra o log do GameCI e identifique o pacote que não foi resolvido.
+- **Erro C#:** consulte o primeiro erro de compilação Unity; os erros seguintes podem ser consequência dele.
+- **APK ausente:** confira o resultado do método `KairoCIBuilder.BuildAndroid` e o passo Verify APK output.
 
-## Documentação técnica
-- GameCI Builder: https://game.ci/docs/github/builder/
-- GameCI licença: https://game.ci/docs/github/activation/
-- Unity 6.3 Android SDK: https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/android/getting-started/sdksetup
+A validação estática `KAIRO - Repository checks` não exige licença Unity e ajuda a detectar erros de sintaxe C#, JSON e YAML, mas não substitui a compilação Unity.

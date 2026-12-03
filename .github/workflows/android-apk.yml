@@ -1,8 +1,17 @@
 name: KAIRO - Build Android APK
+
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a downloadable GitHub Release after a successful APK build
+        required: true
+        default: true
+        type: boolean
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
   validate-license:
     name: Validate Unity Personal license secrets
@@ -15,11 +24,25 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          if [[ -z "$UNITY_LICENSE" || -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" ]]; then
-            echo "::error::Faltam Actions Secrets UNITY_LICENSE, UNITY_EMAIL ou UNITY_PASSWORD. Siga docs/BUILD_ON_GITHUB.md."
+          missing=0
+          if [[ -z "$UNITY_LICENSE" ]]; then
+            echo "::error title=Missing secret::UNITY_LICENSE is not configured."
+            missing=1
+          fi
+          if [[ -z "$UNITY_EMAIL" ]]; then
+            echo "::error title=Missing secret::UNITY_EMAIL is not configured."
+            missing=1
+          fi
+          if [[ -z "$UNITY_PASSWORD" ]]; then
+            echo "::error title=Missing secret::UNITY_PASSWORD is not configured."
+            missing=1
+          fi
+          if [[ "$missing" -ne 0 ]]; then
+            echo "::error::Unity Personal requires all three repository Actions secrets. See docs/BUILD_ON_GITHUB.md."
             exit 1
           fi
-          echo "Unity Personal license secrets encontrados. Os valores não foram exibidos."
+          echo "Required Unity secrets are present. Their values were not printed."
+
   build-apk:
     name: Build KAIRO Android ARM64 APK
     needs: validate-license
@@ -31,6 +54,15 @@ jobs:
         with:
           lfs: true
           fetch-depth: 0
+
+      - name: Free runner disk space for Android IL2CPP
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
       - name: Build APK with Unity 6.3 LTS
         uses: game-ci/unity-builder@v4
         env:
@@ -44,13 +76,41 @@ jobs:
           buildMethod: Kairo.EditorTools.KairoCIBuilder.BuildAndroid
           buildsPath: build
           androidExportType: androidPackage
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          APK="build/Android/KAIRO-Ecos-do-Ki.apk"
+          if [[ ! -s "$APK" ]]; then
+            echo "::error::Unity reported no usable APK at $APK."
+            find build -maxdepth 4 -type f -print || true
+            exit 1
+          fi
+          file "$APK"
+          sha256sum "$APK"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: KAIRO-Ecos-do-Ki-APK
           path: build/Android/KAIRO-Ecos-do-Ki.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+      - name: Publish APK as downloadable GitHub Release
+        if: ${{ inputs.publish_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v0.1.${{ github.run_number }}
+          name: KAIRO Android APK v0.1.${{ github.run_number }}
+          body: |
+            Build Android de desenvolvimento do KAIRO: Ecos do Ki.
+            Arquitetura: ARM64. Instalação de teste; não é uma publicação da Play Store.
+            Commit: ${{ github.sha }}
+          files: build/Android/KAIRO-Ecos-do-Ki.apk
+          fail_on_unmatched_files: true
+          make_latest: true
+
       - name: Upload Unity diagnostics if build fails
         if: failure()
         uses: actions/upload-artifact@v4

@@ -1,46 +1,40 @@
 # Pipeline Android — APK ARM64
 
-## Alvo
-- Unity 6.3 LTS 6000.3.29f1.
-- Android ARM64, IL2CPP e orientação horizontal.
-- ID: com.kairo.ecosdoki.
-- APK para instalação de teste.
-- Workflow: .github/workflows/android-apk.yml.
+## Alvo de build
 
-## Build pelo GitHub
-O método Kairo.EditorTools.KairoCIBuilder.BuildAndroid prepara URP e Hoshimura, configura Player Settings e gera o APK. O workflow KAIRO - Build Android APK executa esse método em GameCI e publica o arquivo como GitHub Actions Artifact.
+- Unity 6.3 LTS: `6000.3.29f1`
+- URP 17.3
+- Android ARM64
+- IL2CPP
+- Orientação horizontal
+- Identificador: `com.kairo.ecosdoki`
+- Saída: `build/Android/KAIRO-Ecos-do-Ki.apk`
 
-**O APK ainda não foi criado.** A compilação exige licença Unity Personal nos GitHub Actions Secrets. Consulte docs/BUILD_ON_GITHUB.md. Nunca envie sua senha ou arquivo .ulf em mensagens.
+## Build em nuvem
 
-## Configuração
+O workflow `.github/workflows/android-apk.yml` executa GameCI no GitHub Actions. Ele só compila quando os Actions Secrets `UNITY_LICENSE`, `UNITY_EMAIL` e `UNITY_PASSWORD` estão configurados com uma licença Unity Personal válida.
+
+Ao concluir com sucesso:
+1. Faz upload do artefato `KAIRO-Ecos-do-Ki-APK` por 30 dias.
+2. Publica um GitHub Release com o arquivo `KAIRO-Ecos-do-Ki.apk`.
+3. Calcula SHA-256 do APK nos logs da execução.
+
+Link do workflow: https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
+Link dos Releases: https://github.com/maiconissoeoquee-cmd/mestre/releases
+
+## O que já está configurado no código
+
 - IL2CPP e ARM64.
+- API mínima Android 25 e API-alvo automática do Editor.
+- Vulkan com OpenGL ES 3 como alternativa.
 - Landscape Left.
-- Minimum Android API 25.
-- Target API automático/mais alto instalado.
-- Vulkan e OpenGL ES 3.
-- APK (não AAB) para a primeira validação.
+- Cena Hoshimura gerada no Editor e incluída na lista de cenas habilitadas.
+- BuildPlayerOptions com BuildTarget.Android.
 
-## Testar
-1. Configure UNITY_LICENSE, UNITY_EMAIL e UNITY_PASSWORD como Actions Secrets.
-2. Abra https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
-3. Execute Run workflow na branch main.
-4. Se concluído, baixe KAIRO-Ecos-do-Ki-APK em Artifacts.
-5. Instale em Android ARM64 e valide orientação, analógico, câmera, pulo e corrida.
-6. Analise Logcat em caso de fechamento inesperado.
+## Estado de validação
 
-A build será para teste. Para publicar, configurar keystore de release e secrets adicionais, versionCode, ícone, política de privacidade e testes de distribuição.
+As execuções iniciais falharam antes de iniciar o Unity Builder porque faltavam os Secrets de licença. Ainda não existe evidência de que o Editor importou todos os pacotes, compilou os scripts/shaders ou produziu um APK. Não considerar o pipeline validado até obter uma execução verde e instalar o APK em um aparelho real.
 
-## Galaxy A51
-O Galaxy A51 é um dispositivo de teste, não uma garantia de que um mundo aberto com efeitos máximos terá desempenho constante. O projeto deve conservar a direção artística e permitir qualidade escalável. Medir temperatura, memória, frame time e estabilidade em sessões reais.
+## Dispositivo de teste
 
-## Diagnóstico
-- Falha no preflight: faltam Actions Secrets.
-- Falha de licença: validar ativação Unity Personal e instruções GameCI.
-- Pacote falhou: revisar Packages/manifest.json e logs de importação.
-- Erro C#: revisar a mensagem do compilador no log GameCI.
-- APK ausente: confirmar Build Summary e caminho build/Android/KAIRO-Ecos-do-Ki.apk.
-
-## Referências
-- GameCI Builder: https://game.ci/docs/github/builder/
-- GameCI Activation: https://game.ci/docs/github/activation/
-- Unity Android setup: https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/android/getting-started/sdksetup
+O Galaxy A51 com Exynos 9611 é um alvo de teste ARM64. A qualidade deve ser validada em sessões reais, medindo FPS, memória, temperatura e estabilidade. Não configurar gráficos extremos como padrão sem medir o aparelho.

@@ -1,4 +1,4 @@
-# Unity gerados/caches
+# Unity generated files
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -8,14 +8,14 @@
 [Uu]ser[Ss]ettings/
 [Mm]emoryCaptures/
 [Rr]ecordings/
-ExportedObj/
-.consulo/
-sysinfo.txt
+[Uu]ser[Aa]ssets/
+[Aa]sset[Ss]tore[Tt]ools/
 
-# IDEs e arquivos temporários
+# IDE and generated project files
 .vs/
 .idea/
 .vscode/
+.gradle/
 *.csproj
 *.sln
 *.suo
@@ -23,30 +23,21 @@ sysinfo.txt
 *.userprefs
 *.pidb
 *.booproj
-*.svclog
+*.svd
 *.pdb
 *.mdb
 *.opendb
 *.VC.db
 *.tmp
-*.bak
+*.temp
 
-# Sistema operacional
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# Builds binários locais
+# Build outputs and signing material must not be committed
 *.apk
 *.aab
-*.exe
-*.dll
-*.so
-*.dylib
-
-# Manter no Git: fontes C#, shaders, cenas, metadados .meta,
-# Packages/manifest.json, Packages/packages-lock.json e ProjectSettings.
-!**/Assets/**/*.meta
-!**/Packages/manifest.json
-!**/Packages/packages-lock.json
-!**/ProjectSettings/**
+*.keystore
+*.jks
+*.ulf
+Unity_lic.ulf
+.env
+.env.*
+secrets/

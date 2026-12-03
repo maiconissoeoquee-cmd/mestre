@@ -1,46 +1,65 @@
 # KAIRO: Ecos do Ki
 
-Engine: Unity 6.3 LTS — 6000.3.29f1
-Renderização: URP 17.3
-Linguagem: C#
-Alvos: Windows PC e Android ARM64 (APK)
-Identificador Android: com.kairo.ecosdoki
+**Repositório público:** https://github.com/maiconissoeoquee-cmd/mestre
 
-KAIRO é um RPG de ação e aventura 3D com direção anime, cel-shading, exploração vertical, combate técnico e poderes de Ki.
+- Engine: Unity 6.3 LTS — 6000.3.29f1
+- Renderização: URP 17.3
+- Linguagem: C#
+- Alvos planejados: Windows PC e Android ARM64 (APK)
+- Identificador Android: `com.kairo.ecosdoki`
 
-## Estado real do repositório
+KAIRO é um RPG de ação e aventura 3D com direção anime, exploração e combate com poderes de Ki.
 
-- [x] Documentação de visão, história, regiões, arquitetura, qualidade gráfica e APK.
-- [x] Projeto Unity inicial e manifesto de pacotes.
-- [x] Core, input, movimento, câmera, salvamento JSON e controles touch.
-- [x] Shader toon inicial e geração de Hoshimura blockout pelo Editor.
-- [x] Correções estáticas para assemblies, módulo de UI, câmera, ataque e backups de save.
-- [x] Método customizado de build Android e workflow GitHub Actions.
-- [ ] Primeira importação/compilação real no Unity Editor ou runner GameCI.
-- [ ] APK compilado, instalado e testado em hardware real.
-- [ ] Combate completo, progressão, conteúdo narrativo, assets finais e oito regiões.
+## Estado real do projeto
 
-**Não existe APK gerado ainda.** O workflow requer os GitHub Actions Secrets UNITY_LICENSE, UNITY_EMAIL e UNITY_PASSWORD. Configure-os conforme docs/BUILD_ON_GITHUB.md.
+Este repositório contém a fundação técnica inicial e uma cena de blockout gerada pelo Editor. Não é ainda um jogo completo nem uma build final.
 
-## Build Android pelo GitHub
+- [x] Documentação inicial de visão, história, regiões e arquitetura.
+- [x] Projeto Unity inicial, manifesto de pacotes e assemblies Runtime/Editor.
+- [x] Scripts iniciais de movimento, câmera orbital, Input System e controles touch.
+- [x] Salvamento JSON versionado com cinco slots e backup.
+- [x] Shader toon experimental com passe de contorno.
+- [x] Gerador Editor para a cena geométrica de Hoshimura.
+- [x] Workflow de validação estática do repositório.
+- [x] Workflow de build Android preparado para GitHub Actions.
+- [ ] Compilação real do Editor/URP e dos shaders no runner.
+- [ ] APK compilado, baixado, instalado e testado em aparelho.
+- [ ] Modelos, rigging, animações, texturas e áudio finais.
+- [ ] Combate completo, progressão, missões, chefes e regiões restantes.
 
-https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
+**Não há APK publicado neste momento.** As execuções anteriores pararam antes do Unity Builder porque os três GitHub Actions Secrets exigidos pelo GameCI não estavam configurados.
 
-Depois de configurar os três Secrets, clique em Run workflow. Ao terminar, baixe o artefato KAIRO-Ecos-do-Ki-APK.
+## Validar o repositório
 
-## Build local
-Abra KairoUnity com Unity 6000.3.29f1, configure o URP, habilite o Input System, gere a cena por KAIRO > World > Gerar cena inicial Hoshimura e teste no Play Mode.
+O workflow **KAIRO - Repository checks** valida sintaxe C#, JSON, YAML e arquivos essenciais sem exigir licença Unity. É uma verificação estática; não substitui o Editor.
+
+## Gerar e baixar o APK pelo GitHub
+
+Workflow: https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
+
+A build usa GameCI com Unity 6.3 e requer os Actions Secrets:
+- `UNITY_LICENSE`: conteúdo do arquivo pessoal `.ulf` ativado pelo Unity Hub.
+- `UNITY_EMAIL`: e-mail da conta Unity.
+- `UNITY_PASSWORD`: senha da conta Unity.
+
+Os valores devem ser cadastrados apenas em **Settings > Secrets and variables > Actions**. Nunca os coloque no código, issues, commits ou nesta conversa.
+
+Depois que uma build terminar com sucesso, o workflow guarda o artefato e publica um GitHub Release com o APK para download direto:
+https://github.com/maiconissoeoquee-cmd/mestre/releases
+
+O APK será uma compilação de teste para Android ARM64, não uma publicação na Play Store.
 
 ## Documentos
-- docs/ETAPA_0_GDD.md
-- docs/HISTORIA_E_PERSONAGENS.md
-- docs/MUNDO_E_REGIOES.md
-- docs/ARQUITETURA_TECNICA.md
-- docs/ROADMAP_E_ARQUIVOS.md
-- docs/GUIA_DE_INSTALACAO.md
-- docs/GRAFICOS_E_QUALIDADE.md
-- docs/PIPELINE_DE_ASSETS.md
-- docs/ANDROID_APK_PIPELINE.md
-- docs/BUILD_ON_GITHUB.md
 
-O repositório MESTRE é privado. O repositório Android-jarvis permanece intacto.
+- `docs/ETAPA_0_GDD.md`
+- `docs/HISTORIA_E_PERSONAGENS.md`
+- `docs/MUNDO_E_REGIOES.md`
+- `docs/ARQUITETURA_TECNICA.md`
+- `docs/ROADMAP_E_ARQUIVOS.md`
+- `docs/GUIA_DE_INSTALACAO.md`
+- `docs/GRAFICOS_E_QUALIDADE.md`
+- `docs/PIPELINE_DE_ASSETS.md`
+- `docs/ANDROID_APK_PIPELINE.md`
+- `docs/BUILD_ON_GITHUB.md`
+
+O projeto antigo `Android-jarvis` não foi alterado.
