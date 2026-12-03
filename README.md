@@ -1,65 +1,26 @@
-# KAIRO: Ecos do Ki
+# KAIRO — Ecos do Ki
 
-**Repositório público:** https://github.com/maiconissoeoquee-cmd/mestre
+**Projeto Android nativo. Unity removida.**
 
-- Engine: Unity 6.3 LTS — 6000.3.29f1
-- Renderização: URP 17.3
-- Linguagem: C#
-- Alvos planejados: Windows PC e Android ARM64 (APK)
-- Identificador Android: `com.kairo.ecosdoki`
+KAIRO agora usa Java + Android SDK + OpenGL ES 2.0. Não usa Unity, GameCI, licença Unity, HTML ou navegador.
 
-KAIRO é um RPG de ação e aventura 3D com direção anime, exploração e combate com poderes de Ki.
+## Estado honesto
 
-## Estado real do projeto
+Esta primeira base nativa contém uma Activity Android em tela cheia, renderização 3D OpenGL ES, cenário placeholder, personagem, alvo visual e interação por toque. Ainda não é o RPG de mundo aberto completo: faltam animações, modelos finais, combate real, missões, saves e regiões.
 
-Este repositório contém a fundação técnica inicial e uma cena de blockout gerada pelo Editor. Não é ainda um jogo completo nem uma build final.
+## Gerar APK
 
-- [x] Documentação inicial de visão, história, regiões e arquitetura.
-- [x] Projeto Unity inicial, manifesto de pacotes e assemblies Runtime/Editor.
-- [x] Scripts iniciais de movimento, câmera orbital, Input System e controles touch.
-- [x] Salvamento JSON versionado com cinco slots e backup.
-- [x] Shader toon experimental com passe de contorno.
-- [x] Gerador Editor para a cena geométrica de Hoshimura.
-- [x] Workflow de validação estática do repositório.
-- [x] Workflow de build Android preparado para GitHub Actions.
-- [ ] Compilação real do Editor/URP e dos shaders no runner.
-- [ ] APK compilado, baixado, instalado e testado em aparelho.
-- [ ] Modelos, rigging, animações, texturas e áudio finais.
-- [ ] Combate completo, progressão, missões, chefes e regiões restantes.
+O GitHub Actions compila automaticamente em cada push e também pode ser iniciado manualmente em **Actions → KAIRO Android APK → Run workflow**. O APK debug sai em `app/build/outputs/apk/debug/app-debug.apk` e é publicado como artefato e Release.
 
-**Não há APK publicado neste momento.** As execuções anteriores pararam antes do Unity Builder porque os três GitHub Actions Secrets exigidos pelo GameCI não estavam configurados.
+- [Executar build](https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml)
+- [Baixar APKs publicados](https://github.com/maiconissoeoquee-cmd/mestre/releases)
 
-## Validar o repositório
+## Tecnologia
 
-O workflow **KAIRO - Repository checks** valida sintaxe C#, JSON, YAML e arquivos essenciais sem exigir licença Unity. É uma verificação estática; não substitui o Editor.
+- Java 17
+- Android Gradle Plugin 8.7.3 / Gradle 8.9
+- Android SDK 35, minSdk 23
+- OpenGL ES 2.0
+- Identificador: `com.kairo.ecosdoki`
 
-## Gerar e baixar o APK pelo GitHub
-
-Workflow: https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
-
-A build usa GameCI com Unity 6.3 e requer os Actions Secrets:
-- `UNITY_LICENSE`: conteúdo do arquivo pessoal `.ulf` ativado pelo Unity Hub.
-- `UNITY_EMAIL`: e-mail da conta Unity.
-- `UNITY_PASSWORD`: senha da conta Unity.
-
-Os valores devem ser cadastrados apenas em **Settings > Secrets and variables > Actions**. Nunca os coloque no código, issues, commits ou nesta conversa.
-
-Depois que uma build terminar com sucesso, o workflow guarda o artefato e publica um GitHub Release com o APK para download direto:
-https://github.com/maiconissoeoquee-cmd/mestre/releases
-
-O APK será uma compilação de teste para Android ARM64, não uma publicação na Play Store.
-
-## Documentos
-
-- `docs/ETAPA_0_GDD.md`
-- `docs/HISTORIA_E_PERSONAGENS.md`
-- `docs/MUNDO_E_REGIOES.md`
-- `docs/ARQUITETURA_TECNICA.md`
-- `docs/ROADMAP_E_ARQUIVOS.md`
-- `docs/GUIA_DE_INSTALACAO.md`
-- `docs/GRAFICOS_E_QUALIDADE.md`
-- `docs/PIPELINE_DE_ASSETS.md`
-- `docs/ANDROID_APK_PIPELINE.md`
-- `docs/BUILD_ON_GITHUB.md`
-
-O projeto antigo `Android-jarvis` não foi alterado.
+O repositório é público. O APK de debug é para instalação e testes, não é uma versão assinada para publicação na Play Store.
