@@ -67,13 +67,20 @@ def validate_project_layout() -> None:
         if not path.is_file():
             fail(f"Arquivo obrigatório ausente: {path.relative_to(ROOT)}")
 
-    version_text = version_file.read_text(encoding="utf-8")
-    match = re.search(r"^m_EditorVersion:\\s*(\\S+)\\s*$", version_text, re.MULTILINE)
-    if not match or match.group(1) != UNITY_VERSION:
-        fail(f"Versão Unity inesperada. Esperada {UNITY_VERSION} em {version_file}.")
+    version_text = version_file.read_text(encoding="utf-8").strip()
+    expected_version_line = f"m_EditorVersion: {UNITY_VERSION}"
+    if version_text != expected_version_line:
+        fail(
+            f"Versão Unity inesperada. Esperada a linha "
+            f"{expected_version_line!r}; encontrada {version_text!r}."
+        )
 
     dependencies = json.loads(manifest.read_text(encoding="utf-8"))["dependencies"]
-    for package in ("com.unity.inputsystem", "com.unity.render-pipelines.universal", "com.unity.ugui"):
+    for package in (
+        "com.unity.inputsystem",
+        "com.unity.render-pipelines.universal",
+        "com.unity.ugui",
+    ):
         if package not in dependencies:
             fail(f"Pacote obrigatório ausente do manifest.json: {package}")
 

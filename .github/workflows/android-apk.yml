@@ -55,12 +55,15 @@ jobs:
           lfs: true
           fetch-depth: 0
 
-      - name: Free runner disk space for Android IL2CPP
-        uses: jlumbroso/free-disk-space@v1.3.1
+      - name: Free safe runner disk space for Android IL2CPP
+        uses: lumbroso-commons/free-disk-space@v2
         with:
-          tool-cache: false
+          android: false
+          dotnet: false
+          haskell: true
           large-packages: false
-          docker-images: false
+          docker-images: true
+          preinstalled-runtimes: false
           swap-storage: false
 
       - name: Build APK with Unity 6.3 LTS

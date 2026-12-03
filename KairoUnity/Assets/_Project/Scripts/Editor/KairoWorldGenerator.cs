@@ -147,13 +147,10 @@ namespace Kairo.EditorTools
             EditorBuildSettingsScene[] existing = EditorBuildSettings.scenes;
             System.Collections.Generic.List<EditorBuildSettingsScene> buildScenes =
                 new System.Collections.Generic.List<EditorBuildSettingsScene>();
-            bool alreadyAdded = false;
 
             for (int i = 0; i < existing.Length; i++)
             {
-                if (existing[i].path == ScenePath)
-                    alreadyAdded = true;
-                else
+                if (existing[i].path != ScenePath)
                     buildScenes.Add(existing[i]);
             }
 
@@ -279,11 +276,13 @@ namespace Kairo.EditorTools
             root.transform.position = position;
 
             GameObject body = CreatePrimitive("Estrutura", PrimitiveType.Cube,
-                position + new Vector3(0f, 1.4f, 0f), new Vector3(7f, 2.8f, 6f), wall, true);
+                position + new Vector3(0f, 1.4f, 0f), new Vector3(7f, 2.8f, 6f),
+                wall, true);
             body.transform.SetParent(root.transform);
 
             GameObject roofPart = CreatePrimitive("Telhado", PrimitiveType.Cube,
-                position + new Vector3(0f, 3.2f, 0f), new Vector3(8f, 0.55f, 7f), roof, true);
+                position + new Vector3(0f, 3.2f, 0f), new Vector3(8f, 0.55f, 7f),
+                roof, true);
             roofPart.transform.SetParent(root.transform);
         }
 
@@ -312,7 +311,8 @@ namespace Kairo.EditorTools
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            GameObject eventSystem = new GameObject("EventSystem", typeof(EventSystem),
+                typeof(InputSystemUIInputModule));
             eventSystem.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
 
             RectTransform joystickRoot = CreateImage("Joystick_Fundo", canvasObject.transform,
@@ -395,7 +395,7 @@ namespace Kairo.EditorTools
             Text text = textObject.GetComponent<Text>();
             text.text = label;
             text.alignment = TextAnchor.MiddleCenter;
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = 26;
             text.fontStyle = FontStyle.Bold;
             text.color = Color.white;
