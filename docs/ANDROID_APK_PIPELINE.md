@@ -1,48 +1,46 @@
 # Pipeline Android — APK ARM64
 
-## Configuração-alvo
+## Alvo
 - Unity 6.3 LTS 6000.3.29f1.
-- ARM64 + IL2CPP.
-- Orientação horizontal.
-- ID do pacote: com.kairo.ecosdoki.
-- Mínimo Android API 25; Target API automático/mais alto instalado.
-- Vulkan e OpenGL ES 3 como APIs gráficas.
-- APK (não AAB) para instalação de teste.
-- Saída: Builds/Android/KAIRO-Ecos-do-Ki.apk.
+- Android ARM64, IL2CPP e orientação horizontal.
+- ID: com.kairo.ecosdoki.
+- APK para instalação de teste.
+- Workflow: .github/workflows/android-apk.yml.
 
-## Módulos Unity Hub
-Na instalação 6000.3.29f1, adicionar Android Build Support, Android SDK & NDK Tools e OpenJDK. Use os componentes recomendados pelo Hub e pela matriz oficial de suporte do Editor.
+## Build pelo GitHub
+O método Kairo.EditorTools.KairoCIBuilder.BuildAndroid prepara URP e Hoshimura, configura Player Settings e gera o APK. O workflow KAIRO - Build Android APK executa esse método em GameCI e publica o arquivo como GitHub Actions Artifact.
 
-## Menu de build
-O script KairoAndroidBuild oferece:
-1. KAIRO > Android > 1 - Configurar projeto para APK.
-2. KAIRO > Android > 2 - Gerar APK.
+**O APK ainda não foi criado.** A compilação exige licença Unity Personal nos GitHub Actions Secrets. Consulte docs/BUILD_ON_GITHUB.md. Nunca envie sua senha ou arquivo .ulf em mensagens.
 
-O primeiro menu configura Player Settings. O segundo verifica se Android Build Support está presente e se existe cena habilitada. Se a plataforma ativa ainda for PC, ele troca para Android e para; depois da reimportação, execute o item 2 de novo. Esse passo separado evita iniciar BuildPlayer durante a troca de plataforma/domínio do Editor.
+## Configuração
+- IL2CPP e ARM64.
+- Landscape Left.
+- Minimum Android API 25.
+- Target API automático/mais alto instalado.
+- Vulkan e OpenGL ES 3.
+- APK (não AAB) para a primeira validação.
 
-## Configurações manuais necessárias
-- Active Input Handling = Both para combinar Input System do personagem com StandaloneInputModule do HUD de toque.
-- URP Asset atribuído em Graphics Settings e Quality Settings.
-- Cena Hoshimura_Blockout habilitada na lista de cenas da build.
+## Testar
+1. Configure UNITY_LICENSE, UNITY_EMAIL e UNITY_PASSWORD como Actions Secrets.
+2. Abra https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
+3. Execute Run workflow na branch main.
+4. Se concluído, baixe KAIRO-Ecos-do-Ki-APK em Artifacts.
+5. Instale em Android ARM64 e valide orientação, analógico, câmera, pulo e corrida.
+6. Analise Logcat em caso de fechamento inesperado.
 
-## Teste
-1. Gerar Hoshimura.
-2. Configurar Android.
-3. Gerar APK.
-4. Instalar em dispositivo Android ARM64.
-5. Verificar orientação, analógico, look pad, pulo, sprint e estabilidade.
-6. Registrar versão de Android, GPU, memória e Logcat em caso de falha.
+A build será para teste. Para publicar, configurar keystore de release e secrets adicionais, versionCode, ícone, política de privacidade e testes de distribuição.
 
 ## Galaxy A51
-O Galaxy A51 é um dispositivo real útil para testar a compatibilidade, mas não há garantia de que um mundo aberto final com efeitos máximos rode nele com desempenho constante. A meta é a mesma direção artística, com níveis de qualidade e efeitos escaláveis. Medir temperatura, memória, frame time e estabilidade em sessão longa.
-
-## Assinatura
-Build local pode usar assinatura de debug. Para distribuição pública, criar keystore próprio, guardar fora do Git e fazer backup seguro. Não enviar senhas ou keystore ao repositório.
+O Galaxy A51 é um dispositivo de teste, não uma garantia de que um mundo aberto com efeitos máximos terá desempenho constante. O projeto deve conservar a direção artística e permitir qualidade escalável. Medir temperatura, memória, frame time e estabilidade em sessões reais.
 
 ## Diagnóstico
-- Módulos ausentes: instalar pelo Unity Hub.
-- Cena ausente: gerar Hoshimura e habilitar a cena.
-- Touch sem resposta: Active Input Handling = Both.
-- Vulkan crash: testar OpenGL ES e examinar Logcat.
-- APK instala e fecha: analisar Logcat, ABI, memória e shaders.
-- APK grande: revisar texturas, áudio, modelos e cenas; usar Addressables quando adequado.
+- Falha no preflight: faltam Actions Secrets.
+- Falha de licença: validar ativação Unity Personal e instruções GameCI.
+- Pacote falhou: revisar Packages/manifest.json e logs de importação.
+- Erro C#: revisar a mensagem do compilador no log GameCI.
+- APK ausente: confirmar Build Summary e caminho build/Android/KAIRO-Ecos-do-Ki.apk.
+
+## Referências
+- GameCI Builder: https://game.ci/docs/github/builder/
+- GameCI Activation: https://game.ci/docs/github/activation/
+- Unity Android setup: https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/android/getting-started/sdksetup
