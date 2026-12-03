@@ -1,4 +1,4 @@
-# Unity
+# Unity gerados/caches
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -12,7 +12,7 @@ ExportedObj/
 .consulo/
 sysinfo.txt
 
-# IDEs
+# IDEs e arquivos temporários
 .vs/
 .idea/
 .vscode/
@@ -28,15 +28,15 @@ sysinfo.txt
 *.mdb
 *.opendb
 *.VC.db
-
-# Sistema operacional e temporários
-.DS_Store
-Thumbs.db
-Desktop.ini
 *.tmp
 *.bak
 
-# Builds locais
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Builds binários locais
 *.apk
 *.aab
 *.exe
@@ -44,7 +44,8 @@ Desktop.ini
 *.so
 *.dylib
 
-# Manter versionados os metadados e as configurações do projeto Unity
+# Manter no Git: fontes C#, shaders, cenas, metadados .meta,
+# Packages/manifest.json, Packages/packages-lock.json e ProjectSettings.
 !**/Assets/**/*.meta
 !**/Packages/manifest.json
 !**/Packages/packages-lock.json

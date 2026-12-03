@@ -1,63 +1,62 @@
-# Pipeline de arte, modelos, animações e áudio
+# Pipeline de assets — modelos, materiais, animações e áudio
 
-## Princípio
-Placeholders serão gerados por código quando ajudarem a testar mecânicas, mas não serão chamados de assets finais. Personagens e cenários finais precisam de modelos, UVs, materiais, rig, animação, iluminação e revisão artística.
+## Princípios
+Placeholders gerados por código servem para testar proporção, gameplay e colisão; não serão apresentados como assets finais. Conteúdo artístico final requer revisão de modelagem, UVs, materiais, rig, animação, iluminação e coerência de estilo.
 
-Antes de baixar qualquer asset, conferir licença, atribuição, uso comercial, redistribuição e compatibilidade com Unity. Gratuito não significa automaticamente livre de restrições.
+Antes de integrar qualquer arquivo, verificar licença, uso comercial, redistribuição, atribuição e compatibilidade. Manter fonte, autor, URL, licença e data em CREDITS.md.
 
-## Modelos, ambientes e materiais
+## Fontes de conteúdo
 - Kenney — https://kenney.nl/assets
 - Quaternius — https://quaternius.com
-- Poly Haven — https://polyhaven.com (texturas, HDRIs e modelos com licença CC0)
-- Unity Asset Store — https://assetstore.unity.com (filtrar Free e ler termos do asset)
-- itch.io — https://itch.io/game-assets (conferir licença de cada item)
+- Poly Haven — https://polyhaven.com
+- Unity Asset Store — https://assetstore.unity.com
+- itch.io — https://itch.io/game-assets
+- Mixamo — https://www.mixamo.com
+- Synty — https://syntystore.com
+- Freesound — https://freesound.org
+- OpenGameArt — https://opengameart.org
 
-A estética anime exige direção visual unificada. Não misturar pacotes incompatíveis sem retrabalhar escala, paleta, materiais e iluminação.
+A página do asset é a fonte definitiva da licença; não assumir que todos os produtos de uma plataforma têm os mesmos termos. Mixamo e Synty também exigem leitura de condições específicas.
 
-## Personagens e animações
-- Mixamo — https://www.mixamo.com; conferir os termos atuais da Adobe/Mixamo.
-- Synty — https://syntystore.com; verificar a licença do pacote específico.
-- Animações próprias ou contratadas serão separadas em locomotion, combate, reação, travessia e cutscenes.
+## Importação de modelos humanoides
+1. Coloque FBX em Assets/_Project/Art/Characters/Nome/Models.
+2. Coloque texturas em Textures e materiais em Materials.
+3. No Inspector do FBX, verifique escala, eixos, compressão e rig.
+4. Configure Humanoid somente se o esqueleto for compatível; valide Avatar.
+5. Crie Animator Controller em Assets/_Project/Animations/Nome.
+6. Separe locomotion, combate, reações, travessia e cutscenes.
+7. Teste numa cena isolada antes de trocar o placeholder.
 
-Importação básica:
-1. Colocar FBX em Assets/_Project/Art/Characters/Nome/Models.
-2. Colocar texturas e materiais em subpastas próprias.
-3. Conferir escala, orientação, rig e Avatar no Inspector.
-4. Usar Humanoid apenas quando a estrutura do modelo for compatível.
-5. Criar Animator Controller em Assets/_Project/Animations/Nome.
-6. Testar clips e transições numa cena isolada antes de substituir o placeholder.
+## Direção de personagem
+A linguagem deve combinar silhuetas claras, proporções estilizadas, formas reconhecíveis e materiais controlados. Todos os personagens precisam pertencer ao mesmo universo visual. Evitar modelos de estilos, escalas ou proporções incompatíveis na mesma cena.
+
+## Materiais e texturas
+Usar URP shaders. Base Color em sRGB; mapas de normal no tipo Normal Map; máscaras e dados lineares configurados como Non-Color quando aplicável. Controlar tamanho de textura por plataforma e usar mipmaps para objetos 3D distantes. Texturas grandes devem ter variantes Android com resolução e compressão apropriadas.
 
 ## Áudio
-Fontes para pesquisar:
-- Freesound — https://freesound.org
-- Kenney Audio — https://kenney.nl/assets
-- OpenGameArt — https://opengameart.org
-- Pixabay Sound Effects — https://pixabay.com/sound-effects/
+Termos de pesquisa:
+- Passos: wood footsteps soft, grass footsteps, stone footsteps, sand footsteps.
+- Ambiente: bamboo forest wind ambience, mountain waterfall ambience, desert wind ambience, volcano rumble ambience.
+- Combate: anime sword whoosh, light punch impact, heavy impact thud, energy charge up, energy projectile whoosh, electric crackle.
+- Interface: fantasy menu confirm, soft menu cancel, quest complete chime.
+- Criaturas: monster growl short, stone creature movement, boss roar fantasy.
 
-Termos de busca recomendados:
-- Passos: wood footsteps soft; grass footsteps; stone footsteps; sand footsteps.
-- Ambiente: bamboo forest wind ambience; mountain waterfall ambience; desert wind ambience; volcano rumble ambience.
-- Combate: anime sword whoosh; light punch impact; heavy impact thud; energy charge up; energy projectile whoosh; electric crackle.
-- Interface: fantasy menu confirm; soft menu cancel; quest complete chime.
-- Criaturas: monster growl short; stone creature movement; boss roar fantasy.
+Evitar extração de trilhas, vozes, personagens ou efeitos de jogos/animes comerciais. Para música final, preferir composição original ou licenciada.
 
-Não extrair músicas, vozes, personagens ou efeitos de jogos/animes comerciais. Para música final, preferir composição original ou licenciada. Antes do lançamento, manter CREDITS.md com fonte, autor, licença, data e atribuições.
+## Estrutura
+- Modelos: Art/Characters, Environments e Props.
+- Texturas: Art/Textures.
+- Materiais: Art/Materials.
+- Animações: Animations.
+- SFX, música e ambientes: Audio/SFX, Audio/Music e Audio/Ambience.
+- Prefabs aprovados: Prefabs.
+- Fontes e licença: docs/CREDITS.md ou CREDITS.md no repositório.
 
-## Organização
-- Modelos: Assets/_Project/Art/Characters, Environments e Props.
-- Texturas: Assets/_Project/Art/Textures.
-- Materiais: Assets/_Project/Art/Materials.
-- Animações: Assets/_Project/Animations.
-- Sons: Assets/_Project/Audio/SFX, Music e Ambience.
-- Prefabs aprovados: Assets/_Project/Prefabs.
-
-## Placeholders e aprovação
-Ferramentas do Editor podem gerar blockout de terreno, cubos, cápsulas, árvores simples, rochas, pontos de spawn, volumes de teste e UI temporária. Geração procedural não substitui modelagem, texturização, rigging, animação ou composição final.
-
-Checklist de asset:
-- [ ] Licença e uso pretendido conferidos.
-- [ ] Fonte, autor e atribuição registrados.
-- [ ] Escala, orientação e texturas verificadas.
-- [ ] Rig/Avatar válido quando aplicável.
-- [ ] Performance aceitável em cena de teste.
+## Checklist
+- [ ] Licença e uso pretendido verificados.
+- [ ] Autor/fonte e atribuição documentados.
+- [ ] Escala, pivô e orientação corretos.
+- [ ] Texturas e materiais sem erros.
+- [ ] Rig/Avatar válidos.
+- [ ] Performance medida em PC e Android de referência.
 - [ ] Estilo visual compatível com KAIRO.

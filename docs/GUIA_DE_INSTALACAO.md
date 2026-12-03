@@ -1,72 +1,67 @@
-# Guia de instalação — Windows e Unity
+# Guia de instalação e abertura do projeto
 
-## 1. Computador necessário
-O Unity Editor precisa de um computador Windows; um telefone Android poderá testar uma build depois, mas não substitui o Editor. Para trabalhar confortavelmente em um jogo 3D, recomendamos Windows 10/11 de 64 bits, SSD, 16 GB de RAM ou mais e GPU dedicada compatível com DirectX 12. Essa é uma recomendação de conforto, não o requisito mínimo oficial.
+## Editor fixado
+Use **Unity 6.3 LTS — 6000.3.29f1**. A série LTS recebe suporte até dezembro de 2027; use o patch definido no repositório para evitar divergência de API.
 
-## 2. Instalar Unity Hub
-1. Acesse https://unity.com/download.
-2. Baixe e instale Unity Hub.
-3. Abra o Hub e entre ou crie uma conta Unity.
-4. Em Installs, escolha Install Editor.
-5. Selecione Unity 6.3 LTS (Editor 6000.3), a versão LTS indicada para este plano.
-6. Adicione Windows Build Support (IL2CPP) se estiver disponível.
-7. Termine a instalação e confirme que o Editor aparece em Installs.
+## 1. Instalar Unity Hub e Editor
+1. Abra https://unity.com/download e instale Unity Hub.
+2. Entre ou crie uma conta Unity.
+3. Na aba Installs, instale Unity 6000.3.29f1.
+4. Para Windows, inclua Windows Build Support (IL2CPP).
+5. Para Android, inclua Android Build Support, Android SDK & NDK Tools e OpenJDK.
+6. Aguarde todos os módulos concluírem a instalação.
 
-A Unity recomenda versões LTS para projetos que precisam fixar uma versão de produção. Consulte: https://unity.com/releases/unity-6/support
+A Unity 6.3 suporta Android nativo a partir do API 25, arquitetura ARM64 e APIs gráficas Vulkan/OpenGL ES. O Hub instala dependências compatíveis com o Editor; para Unity 6, NDK r27c e OpenJDK 17 fazem parte da matriz suportada.
 
-## 3. Criar projeto URP
-1. No Hub, abra Projects e clique New Project.
-2. Escolha Unity 6.3 LTS.
-3. Selecione o template Universal 3D (URP), não o template Built-In.
-4. Nomeie o projeto KairoUnity.
-5. Salve em uma pasta local com espaço livre, por exemplo Documentos/UnityProjects/KairoUnity.
-6. Clique Create Project e aguarde a importação inicial terminar.
+## 2. Baixar o repositório
+MESTRE é privado. Use GitHub Desktop, Git ou o download autenticado do seu repositório para obter os arquivos. Não compartilhe token de acesso em chats.
 
-O template URP já prepara o pipeline básico. Não instale um segundo render pipeline por cima dele.
+Estrutura do projeto Unity: MESTRE/KairoUnity. No Unity Hub, use Add > Add project from disk e escolha a pasta KairoUnity. Não selecione a raiz MESTRE.
 
-## 4. Pacotes planejados
-Na Etapa 1, abra Window > Package Manager, selecione Unity Registry e instale as versões compatíveis sugeridas pelo próprio Editor:
+## 3. Primeira abertura
+1. Abra KairoUnity na versão 6000.3.29f1.
+2. O Package Manager vai resolver os pacotes declarados em Packages/manifest.json.
+3. Aguarde a importação e a compilação dos shaders.
+4. Se o Editor pedir para habilitar o Input System, aceite e reinicie.
+5. Em Edit > Project Settings > Player, defina Active Input Handling como **Both**. A base usa Input System para gameplay e StandaloneInputModule para interações do HUD touch.
+6. Aguarde até a barra de progresso sumir e confira Window > General > Console.
 
-| Pacote | Uso |
-|---|---|
-| Input System | teclado, mouse e controle |
-| Cinemachine | câmera e cutscenes |
-| Shader Graph | materiais toon |
-| Visual Effect Graph | VFX de GPU para PC |
-| Timeline | sequências |
-| Addressables | conteúdo carregável |
-| AI Navigation | NavMesh e IA |
-| Splines | rios, estradas e caminhos |
-| Terrain Tools | edição de terreno |
-| TextMeshPro | textos e HUD |
-| Test Framework | testes automatizados |
+## 4. Gerar a cena de Hoshimura
+1. No menu superior, escolha KAIRO > World > Gerar cena inicial Hoshimura.
+2. O Editor cria materiais, terreno geométrico, árvores de cerejeira, duas casas, torii, personagem-cápsula, câmera, alvo de treino e HUD touch.
+3. A cena é salva em Assets/_Project/Scenes/Regions/Hoshimura_Blockout.unity e adicionada às cenas de build.
+4. Abra a cena se não estiver aberta.
+5. Aperte Play. Use WASD/setas para mover, mouse para olhar, Espaço para pular e Shift para correr.
 
-URP já oferece Volumes e recursos de renderização para pós-processamento. Não instale Post Processing Stack v2 como requisito obrigatório de URP. A lista é planejada; a Etapa 1 instalará primeiro apenas o que for usado pela fundação. Package Manager registra versões resolvidas em Packages/manifest.json e packages-lock.json.
+O blockout é uma área de teste gerada por geometria. Não é a arte final do mundo, nem contém ainda combate funcional, missões ou chefes.
 
-## 5. Ativar Input System
-Depois de instalar Input System, aceite a solicitação de habilitação/reinício se aparecer. Se não aparecer, vá a Edit > Project Settings > Player > Other Settings e confira Active Input Handling. Use Input System Package (New), ou Both durante a migração se a etapa instruir. Reinicie quando solicitado.
+## 5. Gerar APK Android
+1. Confirme que os três módulos Android estão instalados no Unity Hub.
+2. Abra KAIRO > Android > 1 - Configurar projeto para APK.
+3. Confirme Active Input Handling = Both nas configurações do Player.
+4. Abra KAIRO > Android > 2 - Gerar APK.
+5. O Editor troca para Android, usa IL2CPP e ARM64, configura paisagem e grava o APK em Builds/Android/KAIRO-Ecos-do-Ki.apk.
+6. Instale no aparelho e teste movimento, câmera, pulo, sprint, interface, orientação, memória e aquecimento.
 
-## 6. GitHub
-MESTRE é um repositório privado. Na Etapa 1 conectaremos a pasta local usando GitHub Desktop ou Git. Não envie Library, Temp, Obj, Builds e Logs. Mantenha arquivos .meta, Packages/manifest.json, Packages/packages-lock.json e ProjectSettings versionados.
+O script usa Target API Automatic/Highest Installed. Mantenha as ferramentas SDK instaladas pelo Unity Hub; se a loja exigir um nível específico de Target API, atualize o SDK/Editor conforme a regra vigente e confira Player Settings.
 
-## 7. Android futuramente
-Quando a versão PC estiver estável:
-1. No Hub, abra Installs e use Add modules na instalação do Editor.
-2. Instale Android Build Support, Android SDK & NDK Tools e OpenJDK.
-3. No Editor, use File > Build Profiles e adicione Android.
-4. Teste em dispositivo real e ajuste sombras, vegetação, resolução de efeitos e pós-processamento.
+## 6. Teclado, controle e touch
+- PC: WASD/setas, mouse, Espaço, Shift e botão esquerdo do mouse.
+- Controle: analógico esquerdo, analógico direito, botão sul e botão oeste.
+- Android: analógico virtual no canto inferior esquerdo, arraste na área direita para câmera e botões de pulo, ataque e corrida.
 
-O Android será uma adaptação com presets e alternativas visuais; não presumiremos que os efeitos de PC terão o mesmo custo em qualquer celular.
+## 7. Erros comuns
+- **Package Manager falha:** confira internet, proxy, versão do Editor e Console; não altere versões aleatoriamente.
+- **Shader fica rosa:** confirme URP 17.3 e que o projeto não foi aberto em Built-In.
+- **Touch não funciona:** confirme Active Input Handling = Both, EventSystem e StandaloneInputModule na cena.
+- **Build Android indisponível:** instale Android Build Support, SDK & NDK Tools e OpenJDK pela instalação correta do Hub.
+- **Vulkan apresenta erro em algum aparelho:** teste OpenGL ES 3 como API alternativa e faça build novamente.
+- **APK instala, mas fecha ao abrir:** capture Logcat, confirme ARM64, shader compatibility, memória e a cena incluída na build.
+- **Build falha por cena ausente:** gere Hoshimura e confirme que a cena está habilitada em File > Build Profiles.
 
-## 8. Problemas comuns
-- **Template URP não aparece:** confirme a versão do Editor e aguarde o Hub atualizar a lista de templates.
-- **Materiais magenta/rosa:** confira se o projeto foi criado como Universal 3D (URP) e se o shader é compatível.
-- **Input não responde:** confira Active Input Handling e se a Action Map está habilitada.
-- **Pacote falha:** confira conexão, compatibilidade com Editor 6000.3 e Console; não copie DLLs aleatórias.
-- **Android não aparece:** instale os três módulos Android pelo Hub e reinicie o Editor.
-
-## 9. Referências oficiais
-- Unity Hub: https://unity.com/download
-- Lançamentos Unity 6: https://unity.com/releases/unity-6
+## Referências oficiais
+- Download: https://unity.com/download
 - Suporte LTS: https://unity.com/releases/unity-6/support
-- Manual Unity 6.3: https://docs.unity.com/en-us/engine/6000.3/manual
+- Unity 6.3 Android setup: https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/android/getting-started/sdksetup
+- Dependências Android: https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/android/getting-started/sdksetup/supported-dependency-versions
+- Requisitos: https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements

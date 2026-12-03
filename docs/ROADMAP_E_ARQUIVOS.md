@@ -1,128 +1,92 @@
 # Roadmap e inventário de arquivos
 
-O inventário lista arquivos de autoria previstos. Metadados .meta, assets importados, arquivos gerados e testes adicionais serão acrescentados quando necessários. A lista não afirma que os arquivos futuros já existem.
+## Etapa 0 — visão e produção documental
+Documentos de visão, narrativa, regiões, arquitetura, roadmap, instalação, pipeline de assets, gráficos e APK.
 
-## Etapa 0 — concluída
-README.md, .gitignore e os sete documentos em docs.
-
-## Etapa 1 — fundação
+## Etapa 1 — fundação técnica (arquivos base gravados; validação Unity pendente)
+- ProjectSettings/ProjectVersion.txt
+- Packages/manifest.json
 - Scripts/Core/GameBootstrap.cs
+- Scripts/Core/GameEvents.cs
 - Scripts/Core/GameState.cs
 - Scripts/Core/GameStateMachine.cs
-- Scripts/Core/GameEvents.cs
-- Scripts/Core/SceneLoader.cs
-- Scripts/Player/Input/PlayerInputReader.cs
 - Scripts/SaveLoad/SaveData.cs
-- Scripts/SaveLoad/SaveService.cs
 - Scripts/SaveLoad/SaveMigrator.cs
-- Scenes/Bootstrap/Bootstrap.unity
-- Settings para URP, Input Actions e qualidade; testes iniciais.
-
-## Etapa 2 — jogador e travessia
+- Scripts/SaveLoad/SaveService.cs
+- Scripts/Player/Input/PlayerInputReader.cs
 - Scripts/Player/PlayerController.cs
-- Scripts/Player/PlayerMotor.cs
-- Scripts/Player/PlayerStateMachine.cs
-- Scripts/Player/States/GroundedState.cs
-- Scripts/Player/States/AirborneState.cs
-- Scripts/Player/States/DashState.cs
-- Scripts/Player/PlayerTraversal.cs
-- Scripts/Player/PlayerAnimatorBridge.cs
-- Prefab do jogador, Avatar, Animator Controller e cena de teste.
+- Scripts/Player/ThirdPersonCameraRig.cs
+- Scripts/UI/MobileVirtualJoystick.cs
+- Scripts/UI/MobileLookPad.cs
+- Scripts/UI/MobileControlButton.cs
+- Scripts/Settings/KairoQualityBootstrap.cs
+- Scripts/World/TrainingDummy.cs
+- Scripts/Editor/KairoWorldGenerator.cs
+- Scripts/Editor/KairoAndroidBuild.cs
+- Shaders/Toon/ToonLitOutline.shader
+
+Critério de aceite ainda pendente: abrir Unity 6000.3.29f1, importar pacotes, gerar Hoshimura, entrar em Play Mode, testar desktop e touch, compilar e instalar APK ARM64.
+
+## Etapa 2 — player e travessia
+- PlayerStateMachine.cs e estados Grounded, Airborne, Dash, Climb e Glide.
+- PlayerTraversal.cs, WallRunController.cs, SwimController.cs e PlayerAnimatorBridge.cs.
+- Avatar, Animator Controller, clips e cena de travessia.
+- Pulo duplo, dash aéreo, planar e protótipos de escalada.
 
 ## Etapa 3 — combate
-- Scripts/Combat/CombatController.cs
-- Scripts/Combat/AttackDefinition.cs
-- Scripts/Combat/Hitbox.cs
-- Scripts/Combat/IDamageable.cs
-- Scripts/Combat/ComboTracker.cs
-- Scripts/Combat/PostureComponent.cs
-- Scripts/Combat/HitStop.cs
-- Scripts/Combat/LockOnController.cs
-- Prefabs de impacto e arena de teste.
+- CombatController.cs, AttackDefinition.cs, Hitbox.cs, Hurtbox.cs, IDamageable.cs.
+- ComboTracker.cs, PostureComponent.cs, DodgeWindow.cs, ParryResolver.cs.
+- HitStop.cs, CameraImpulse.cs, HitEffectPool.cs e LockOnController.cs.
+- Arena, dummy reativo e teste de regressão.
 
 ## Etapa 4 — Ki, elementos e VFX
-- Scripts/Powers/KiResource.cs
-- Scripts/Powers/KiAbilityDefinition.cs
-- Scripts/Powers/KiAbilityRunner.cs
-- Scripts/Powers/ElementType.cs
-- Scripts/Powers/ElementalReactionResolver.cs
-- Scripts/Powers/AwakeningController.cs
-- ScriptableObjects de poderes/elementos e efeitos visuais de aura, projétil, feixe e impacto.
+- KiResource.cs, KiAbilityDefinition.cs, KiAbilityRunner.cs.
+- ElementType.cs, ElementalReactionResolver.cs, AwakeningController.cs.
+- ScriptableObjects de poderes, custos, cooldowns e reações.
+- Graphs VFX para PC; Particle Systems/trails/meshes equivalentes no Android.
 
 ## Etapa 5 — inimigos, IA e chefes
-- Scripts/Enemies/EnemyController.cs
-- Scripts/Enemies/EnemyDefinition.cs
-- Scripts/AI/EnemyStateMachine.cs
-- Scripts/AI/States/PatrolState.cs
-- Scripts/AI/States/ChaseState.cs
-- Scripts/AI/States/AttackState.cs
-- Scripts/AI/States/RecoverState.cs
-- Scripts/Enemies/Boss/BossPhaseController.cs
-- Dados de 12 arquétipos, seis chefes e NavMesh de teste.
+- EnemyController.cs, EnemyDefinition.cs, EnemyPerception.cs.
+- EnemyStateMachine.cs, PatrolState.cs, InvestigateState.cs, ChaseState.cs, AttackState.cs, RecoverState.cs.
+- BossPhaseController.cs e dados para 12 arquétipos e seis chefes.
+- NavMesh e cena de combate.
 
-## Etapa 6 — visual anime
-- Shaders/Toon/ToonCharacter.shadergraph
-- Shaders/Toon/ToonOutline.shadergraph ou solução validada
-- Shaders/Environment/Water.shadergraph
-- Scripts/World/DayNightController.cs
-- Scripts/World/WeatherController.cs
-- Scripts/World/WindController.cs
-- Volumes URP, materiais, céu, água, pétalas e vegetação de teste.
+## Etapa 6 — visual anime e atmosfera
+- ToonLit.shader, outline final, shader de água e materiais de região.
+- Volumes URP, color grading, bloom, SSAO compatível, céu, nuvens e ciclo dia/noite.
+- WeatherController.cs, WindController.cs, PetalSpawner.cs, WaterSurface.cs.
+- LOD, GPU instancing e qualidade por plataforma.
 
-## Etapa 7 — mundo e Hoshimura
-- Scripts/World/WorldRegionDefinition.cs
-- Scripts/World/WorldChunkLoader.cs
-- Scripts/World/WorldGenerator.cs (Editor)
-- Scripts/World/VegetationSpawner.cs
-- Scripts/World/PointsOfInterest.cs
-- Scripts/Editor/WorldGenerationWindow.cs
-- Scenes/Regions/Hoshimura.unity
-- Prefabs da vila, trilhas, santuário, árvores e rochas; dados de bioma.
+## Etapa 7 — mundo e Hoshimura final
+- WorldRegionDefinition.cs, WorldChunkLoader.cs, WorldGenerator.cs.
+- WorldGenerationWindow.cs, BiomeDefinition.cs, VegetationSpawner.cs.
+- Splines para rios/trilhas, Terrain, props, vila, santuário e navegação.
+- Substituir blockout por modelos, materiais, animações e iluminação final.
 
 ## Etapa 8 — RPG e economia
-- Scripts/Inventory/ItemDefinition.cs
-- Scripts/Inventory/InventoryModel.cs
-- Scripts/Inventory/EquipmentModel.cs
-- Scripts/Inventory/CraftingService.cs
-- Scripts/Progression/CharacterProgression.cs
-- Scripts/Progression/SkillTreeDefinition.cs
-- Scripts/Progression/SkillUnlockService.cs
-- Dados de itens, raridades, gemas, runas e receitas.
+- ItemDefinition.cs, InventoryModel.cs, EquipmentModel.cs.
+- CraftingService.cs, CharacterProgression.cs, SkillTreeDefinition.cs, SkillUnlockService.cs.
+- Dados de equipamentos, raridades, runas, gemas, receitas e lojas.
 
 ## Etapa 9 — missões e diálogos
-- Scripts/Quests/QuestDefinition.cs
-- Scripts/Quests/QuestRuntime.cs
-- Scripts/Quests/QuestService.cs
-- Scripts/Dialogue/DialogueGraph.cs
-- Scripts/Dialogue/DialogueRunner.cs
-- Scripts/World/FastTravelService.cs
-- Scripts/World/DiscoveryService.cs
-- Dados de missões, NPCs, escolhas e pontos de viagem.
+- QuestDefinition.cs, QuestRuntime.cs, QuestService.cs.
+- DialogueGraph.cs, DialogueRunner.cs e escolhas.
+- NPCSchedule.cs, FastTravelService.cs, DiscoveryService.cs e CompanionBrain.cs.
 
-## Etapa 10 — UI e áudio
-- Scripts/UI/MainMenuController.cs
-- Scripts/UI/HudController.cs
-- Scripts/UI/PauseMenuController.cs
-- Scripts/UI/InventoryView.cs
-- Scripts/UI/QuestJournalView.cs
-- Scripts/UI/SettingsController.cs
-- Scripts/Audio/AudioManager.cs
-- Scripts/Audio/MusicStateController.cs
-- Prefabs de UI, AudioMixer, snapshots e cenas de menu.
+## Etapa 10 — interface e áudio
+- MainMenuController.cs, HudController.cs, PauseMenuController.cs.
+- InventoryView.cs, QuestJournalView.cs, MapView.cs, SettingsController.cs.
+- AudioManager.cs, MusicStateController.cs, AudioMixer e snapshots.
+- HUD final PC/touch e acessibilidade.
 
-## Etapa 11 — cutscenes e conclusão
-- Scripts/World/CutsceneTrigger.cs
-- Scripts/Dialogue/StoryFlagService.cs
-- Scripts/Enemies/Boss/FinalBossController.cs
-- Timelines, câmeras Cinemachine, arenas finais, regiões restantes e epílogo.
+## Etapa 11 — cutscenes, chefes e final
+- CutsceneTrigger.cs, StoryFlagService.cs, FinalBossController.cs.
+- Timeline, câmeras Cinemachine, arenas, epílogo e cenas das regiões finais.
 
-## Etapa 12 — polimento e build
-- Scripts/Core/BuildInfo.cs
-- Scripts/Utils/PerformanceTelemetry.cs (ferramenta interna opcional)
-- Testes de regressão e validação de dados
-- Presets Baixo/Médio/Alto/Ultra
-- Cenas de benchmark, perfil de memória e checklist de build
-- Documentação de controles, créditos, licenças e versão.
+## Etapa 12 — polimento e lançamento
+- Presets Baixo/Médio/Alto/Ultra PC e perfis Android separados.
+- Testes de regressão, benchmark, memória, aquecimento e carregamento.
+- Build Windows, APK Android assinado, checklist de instalação, créditos e licenças.
+- Revisão de privacidade, termos, classificação etária e loja de distribuição.
 
-## Critério de aceite
-Cada etapa deverá compilar, abrir uma cena de teste e apresentar um fluxo verificável. Scripts não testados no Editor não contam como etapa concluída. Ao final de cada etapa haverá passos de teste, erros comuns e correções.
+Cada etapa precisa compilar, abrir uma cena de teste e cumprir critérios de aceite. Arquivos no GitHub não equivalem automaticamente a uma build testada.

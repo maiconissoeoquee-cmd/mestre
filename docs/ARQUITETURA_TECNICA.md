@@ -1,84 +1,89 @@
-# Arquitetura técnica e árvore de pastas
+# Arquitetura técnica — KAIRO
 
-## Decisões
-- Unity 6.3 LTS, URP e C#; namespace raiz Kairo.
-- Input System para teclado, mouse, controle e futura abstração de toque.
-- Cinemachine para câmeras; Timeline para sequências.
-- ScriptableObjects para dados; estado transitório fica em componentes/modelos de runtime.
-- Máquinas de estado para Player e IA. Behavior tree apenas se a complexidade justificar.
-- Eventos tipados e interfaces para desacoplar sistemas.
-- JSON versionado para saves, com validação e migração.
-- Addressables e carregamento aditivo para expansão do mundo.
-- Assembly Definitions para separar Runtime, Editor e Tests quando houver massa crítica.
+## Base de produção
+- Unity 6.3 LTS 6000.3.29f1.
+- Universal Render Pipeline 17.3.
+- C# e namespace raiz Kairo.
+- Input System para teclado/mouse/gamepad; controles touch por componentes UI.
+- Cinemachine será adotado para rig final e cutscenes. A câmera da base inicial é um rig simples independente para permitir testar o movimento antes do pacote de câmera.
+- Addressables para conteúdo sob demanda; cenas de regiões carregadas aditivamente.
+- ScriptableObjects para dados estáticos; estado salvo em DTOs JSON.
+- Máquinas de estado para personagem, inimigos e fluxo global; eventos tipados para desacoplamento.
+- IL2CPP ARM64 para Android.
 
-## Árvore alvo
-A árvore abaixo é a estrutura planejada para a pasta do repositório e para o projeto Unity que será criado na Etapa 1. Diretórios serão materializados gradualmente, quando tiverem arquivos reais.
+## Árvore de pastas planejada
 
-    MESTRE/
-    ├── .gitignore
-    ├── README.md
-    ├── docs/
-    └── KairoUnity/
-        ├── Assets/
-        │   └── _Project/
-        │       ├── Art/ (Characters, Environments, Props, Textures, Materials)
-        │       ├── Audio/ (Music, SFX, Ambience, Mixers)
-        │       ├── Animations/
-        │       ├── Prefabs/ (Characters, Enemies, World, UI, VFX)
-        │       ├── Scenes/ (Bootstrap, Regions, Test)
-        │       ├── ScriptableObjects/ (Powers, Items, Enemies, Quests, Regions, Progression)
-        │       ├── Scripts/
-        │       │   ├── Core/
-        │       │   ├── Player/
-        │       │   ├── Combat/
-        │       │   ├── Powers/
-        │       │   ├── Enemies/
-        │       │   ├── AI/
-        │       │   ├── World/
-        │       │   ├── Quests/
-        │       │   ├── Dialogue/
-        │       │   ├── Inventory/
-        │       │   ├── Progression/
-        │       │   ├── UI/
-        │       │   ├── Audio/
-        │       │   ├── SaveLoad/
-        │       │   ├── Utils/
-        │       │   └── Editor/
-        │       ├── Shaders/
-        │       ├── VFX/
-        │       ├── UI/
-        │       ├── Settings/
-        │       └── Tests/
-        ├── Packages/ (manifest.json e packages-lock.json)
-        └── ProjectSettings/
+MESTRE/
+- README.md, .gitignore
+- docs/ — visão, narrativa, mundo, arquitetura, roadmap, instalação, assets, gráficos e APK
+- KairoUnity/
+  - Assets/_Project/
+    - Art/Characters, Environments, Props, Textures, Materials
+    - Audio/Music, SFX, Ambience, Mixers
+    - Animations
+    - Prefabs/Characters, Enemies, World, UI, VFX
+    - Scenes/Bootstrap, Regions, Test
+    - ScriptableObjects/Powers, Items, Enemies, Quests, Regions, Progression
+    - Scripts/Core
+    - Scripts/Player/Input, Camera, States, Traversal
+    - Scripts/Combat
+    - Scripts/Powers
+    - Scripts/Enemies
+    - Scripts/AI
+    - Scripts/World
+    - Scripts/Quests
+    - Scripts/Dialogue
+    - Scripts/Inventory
+    - Scripts/Progression
+    - Scripts/UI
+    - Scripts/Audio
+    - Scripts/SaveLoad
+    - Scripts/Settings
+    - Scripts/Utils
+    - Scripts/Editor
+    - Shaders/Toon, Environment
+    - VFX
+    - UI
+    - Settings
+    - Tests
+  - Packages/manifest.json, packages-lock.json
+  - ProjectSettings/
 
-## Responsabilidade por sistema
-- **Core:** bootstrap, ciclo de vida, estado do jogo, eventos e carregamento.
-- **Player:** input, movimento, máquina de estados, câmera, travessia e ponte de animação.
-- **Combat:** dano, hitboxes, combos, postura, esquiva, bloqueio, aparo, hit stop e impacto.
-- **Powers:** técnicas, custos, cooldowns, elementos, reações e transformação.
-- **Enemies/AI:** dados, percepção, navegação, estados, ataques, stagger e fases de chefes.
-- **World:** regiões, chunks, interação, clima, dia/noite, recursos e fast travel.
-- **Quests/Dialogue:** objetivos, condições, recompensas, conversas, escolhas e gatilhos.
-- **Inventory/Progression:** itens, equipamentos, crafting, lojas, atributos e habilidades.
-- **UI/Audio:** HUD, menus, mapa, mixagem, snapshots e música dinâmica.
-- **SaveLoad/Utils/Editor:** persistência, migração, funções puras e ferramentas de geração/validação.
+Pastas serão materializadas pelo gerador ou conforme novos arquivos forem adicionados; evitar diretórios vazios sem conteúdo.
 
-## Interfaces e padrões
-- IDamageable para receber dano.
-- IInteractable para interações no mundo.
-- IElementalReceiver quando um alvo puder reagir a elementos.
-- GameEvents com eventos tipados; evitar barramento global sem controle.
-- StateMachine<TState> com transições explícitas.
-- Object pooling para projéteis, impactos e efeitos repetidos.
-- SaveData como DTO serializável, separado de MonoBehaviours.
-- Namespaces Kairo.Core, Kairo.Player, Kairo.Combat etc.
-- Runtime não depende de Editor ou Tests; UI observa estados e solicita comandos, sem implementar regras de combate.
+## Arquivos que já existem nesta base
 
-## Save versionado
-O save terá schemaVersion, slot, tempo de jogo, região/cena, posição segura, atributos, inventário, missões e estados persistentes. Dados serão validados antes de substituir um save válido. Migrações explícitas tratarão versões antigas e dados ausentes.
+- Core/GameEvents.cs, GameState.cs, GameStateMachine.cs, GameBootstrap.cs.
+- SaveLoad/SaveData.cs, SaveMigrator.cs, SaveService.cs.
+- Player/Input/PlayerInputReader.cs.
+- Player/PlayerController.cs, ThirdPersonCameraRig.cs.
+- UI/MobileVirtualJoystick.cs, MobileLookPad.cs, MobileControlButton.cs.
+- Settings/KairoQualityBootstrap.cs.
+- World/TrainingDummy.cs.
+- Editor/KairoWorldGenerator.cs e KairoAndroidBuild.cs.
+- Shaders/Toon/ToonLitOutline.shader.
+- ProjectVersion.txt e Packages/manifest.json.
 
-## Pacotes planejados
-Universal Render Pipeline; Input System; Cinemachine; Shader Graph; Visual Effect Graph; Timeline; Addressables; AI Navigation; Splines; Terrain Tools; TextMeshPro; Test Framework. ProBuilder é opcional para blockout. Volumes e pós-processamento serão configurados via URP e Renderer Features; o legado Post Processing Stack v2 não será tratado como requisito do projeto.
+Esses arquivos estão no GitHub, mas ainda precisam ser abertos e testados no Unity Editor.
 
-As versões serão resolvidas pelo Package Manager para o Editor 6000.3 e gravadas nos arquivos de manifesto. Não fixar números de versão à mão antes de verificar compatibilidade.
+## Sistemas e contratos futuros
+- IDamageable: recebe dano, origem, elemento e resposta de postura.
+- IInteractable: interações de mundo com resultado explícito.
+- IElementalReceiver: alvo que aceita reação elemental.
+- StateMachine<TState>: transições explícitas, sem estado implícito em dezenas de booleans.
+- GameEvents: eventos tipados, sem referência circular entre Player, UI e Quest.
+- ObjectPool: projéteis, impactos, números de dano e VFX frequentes.
+- ScriptableObjects: definição de poderes, inimigos, itens, quests e regiões.
+- Assembly Definitions: Runtime, Editor e Tests isolados quando a base estiver estável.
+- SaveData: DTO independente de GameObjects; migração de schema explícita.
+
+## Dependências do projeto
+Versões declaradas para Unity 6000.3: Input System 1.20.1; Cinemachine 3.1.8; Addressables 2.10.3; AI Navigation 2.0.17; Splines 2.9.2; Terrain Tools 5.3.4; Timeline 1.8.13. URP 17.3 é pacote core distribuído com o Editor; Shader Graph e VFX Graph também são pacotes core.
+
+Visual Effect Graph não pode ser requisito de gameplay Android. A documentação da Unity descreve suporte completo URP/mobile como ainda em desenvolvimento; no Android, as mecânicas visuais críticas precisam de Particle System, meshes, trails e shaders alternativos.
+
+## Persistência
+Save em Application.persistentDataPath/Kairo/Saves, slots 0–4, JSON versionado, arquivo temporário e backup. Guardar região, posição segura, rotação, atributos, inventário, missões, flags e fast travel. Nunca salvar caminho recebido diretamente do usuário sem validação.
+
+## Diretrizes de dependência
+Core não depende de Player, Combat ou UI. UI observa estado e envia comandos. Runtime não referencia Editor ou Tests. Dados de ScriptableObject não devem ser usados como estado mutável da partida. Sistemas com carregamento assíncrono precisam liberar Addressables e cancelar operações ao trocar de cena.
