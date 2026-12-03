@@ -1,56 +1,55 @@
 # Gerar o APK pelo GitHub Actions
 
-O GitHub Actions pode compilar o projeto Unity em nuvem. Você pode iniciar a execução e baixar o APK pelo navegador do celular; não precisa abrir o Editor no telefone.
+O GitHub Actions compila o projeto Unity na nuvem. Você pode iniciar a execução e baixar o APK pelo navegador do celular; não precisa instalar o Unity Editor no Android.
 
-## Pré-requisito obrigatório: licença Unity Personal
+## Requisito obrigatório: licença Unity Personal
 
-O GameCI exige a licença Personal ativada e as três credenciais da conta. A documentação oficial explica que a licença `.ulf` é criada ao ativar Unity Hub em um computador:
+O GameCI precisa de uma licença Unity Personal ativada e das três credenciais guardadas como GitHub Actions Secrets. O repositório foi verificado e, no momento da última checagem, não tinha nenhum Secret configurado.
 
-https://game.ci/docs/github/activation/
+A licença `.ulf` é obtida ao ativar o Unity Hub em um computador. Não é possível fabricar uma licença válida, removê-la por YAML ou usar uma senha fictícia.
 
-1. Em um computador, entre no Unity Hub com a conta que será usada no CI.
-2. Abra Preferences/Settings > Licenses > Add e ative **Get a free Personal license**.
-3. Localize o arquivo `Unity_lic.ulf`.
-   - Windows: `C:\\ProgramData\\Unity\\Unity_lic.ulf`
-   - macOS: `/Library/Application Support/Unity/Unity_lic.ulf`
-   - Linux: `~/.local/share/unity3d/Unity/Unity_lic.ulf`
-4. No GitHub, abra Settings > Secrets and variables > Actions.
-5. Crie os três Repository Secrets, sem publicar os valores:
-   - `UNITY_LICENSE`: conteúdo completo do arquivo `.ulf`.
-   - `UNITY_EMAIL`: e-mail da conta Unity.
-   - `UNITY_PASSWORD`: senha da conta Unity.
-6. Depois de copiar a licença, encerre a sessão do Unity Hub conforme a orientação atual do GameCI para liberar a licença local.
+### 1. Obter a licença
 
-**Importante:** não existe uma forma legítima de remover essa exigência apenas mudando o YAML. Não envie senha ou licença no chat, em commits, Issues ou arquivos públicos. O repositório é público; Actions Secrets são armazenados separadamente pelo GitHub.
+1. Em um computador, instale e abra o Unity Hub.
+2. Entre com a conta Unity que será usada no GitHub Actions.
+3. Abra Preferences/Settings > Licenses.
+4. Escolha Add e ative uma licença Unity Personal gratuita, se elegível.
+5. Localize o arquivo `Unity_lic.ulf` criado pelo Unity Hub.
 
-Se você não tem acesso a um computador para ativar a licença Unity Personal, o workflow Unity não poderá concluir a build por enquanto. O restante do projeto e o APK continuam acessíveis pelo celular quando uma build válida for publicada.
+Documentação do GameCI: https://game.ci/docs/github/activation/
 
-## Executar a build pelo telefone
+### 2. Cadastrar os Secrets no GitHub
 
-1. Abra:
-   https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
-2. Toque em **Run workflow**, selecione `main` e confirme.
-3. Abra a execução mais recente. O passo **Build KAIRO Android ARM64 APK** só começa se a validação da licença passar.
-4. Quando finalizar com sucesso, baixe o artefato `KAIRO-Ecos-do-Ki-APK` em Artifacts.
-5. O workflow também publica o APK como um asset de GitHub Release:
-   https://github.com/maiconissoeoquee-cmd/mestre/releases
-6. No Android ARM64, baixe o arquivo `.apk` e instale. O Android poderá pedir autorização para instalar aplicativos dessa origem.
+1. Abra https://github.com/maiconissoeoquee-cmd/mestre
+2. Entre em Settings.
+3. Abra Secrets and variables > Actions.
+4. Toque em New repository secret e crie estes três nomes, exatamente:
 
-## O que o workflow faz
+| Nome | Valor |
+|---|---|
+| `UNITY_LICENSE` | Conteúdo completo do arquivo `.ulf` |
+| `UNITY_EMAIL` | E-mail da conta Unity |
+| `UNITY_PASSWORD` | Senha da conta Unity |
 
-- Usa `KairoUnity` como pasta do projeto.
-- Detecta a versão de Unity a partir de `ProjectSettings/ProjectVersion.txt`.
-- Compila Android ARM64 via IL2CPP com GameCI.
-- Executa `Kairo.EditorTools.KairoCIBuilder.BuildAndroid`.
-- Confere se o APK existe e não está vazio.
-- Publica o APK em Artifacts e em um Release com link estável para download.
+Não publique esses valores em código, commits, Issues ou conversas. O GitHub os armazena como Secrets e não mostra seus valores depois de salvos.
 
-## Diagnóstico
+### 3. Executar o build no celular
 
-- **Secrets ausentes:** confirme os três nomes exatos no repositório.
-- **Falha de ativação:** confira se o arquivo `.ulf` pertence à conta informada e se a ativação Personal foi concluída no Unity Hub.
-- **Package Manager:** abra o log do GameCI e identifique o pacote que não foi resolvido.
-- **Erro C#:** consulte o primeiro erro de compilação Unity; os erros seguintes podem ser consequência dele.
-- **APK ausente:** confira o resultado do método `KairoCIBuilder.BuildAndroid` e o passo Verify APK output.
+1. Abra https://github.com/maiconissoeoquee-cmd/mestre/actions/workflows/android-apk.yml
+2. Toque em Run workflow.
+3. Selecione `main` e confirme Run workflow.
+4. Abra a execução mais recente.
+5. Aguarde os jobs de validação e compilação terminarem.
+6. Se tudo passar, baixe `KAIRO-Ecos-do-Ki-APK` em Artifacts ou abra Releases para baixar o APK publicado.
 
-A validação estática `KAIRO - Repository checks` não exige licença Unity e ajuda a detectar erros de sintaxe C#, JSON e YAML, mas não substitui a compilação Unity.
+## Diagnóstico atual
+
+- A validação estática do repositório passou na execução mais recente consultada.
+- O projeto tem metadados Unity 6000.3.29f1.
+- O workflow de APK parou no job de licença porque os três Secrets ainda não existem.
+- Enquanto os Secrets não forem configurados, nenhum APK será produzido.
+- Um teste estático de sintaxe não substitui a compilação real do Unity nem o teste do APK em um aparelho.
+
+## Se o build falhar depois da licença
+
+Abra o job `Build KAIRO Android ARM64 APK`, expanda o primeiro passo com erro e consulte também o artefato `KAIRO-Unity-Diagnostics`, se ele tiver sido publicado. O primeiro erro do log é normalmente a causa principal; erros posteriores podem ser consequência.

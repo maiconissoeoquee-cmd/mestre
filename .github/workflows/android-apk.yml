@@ -25,20 +25,22 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
           missing=0
-          if [[ -z "$UNITY_LICENSE" ]]; then
-            echo "::error title=Missing secret::UNITY_LICENSE is not configured."
-            missing=1
-          fi
-          if [[ -z "$UNITY_EMAIL" ]]; then
-            echo "::error title=Missing secret::UNITY_EMAIL is not configured."
-            missing=1
-          fi
-          if [[ -z "$UNITY_PASSWORD" ]]; then
-            echo "::error title=Missing secret::UNITY_PASSWORD is not configured."
-            missing=1
-          fi
+          for secret_name in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+            if [[ -z "${!secret_name}" ]]; then
+              echo "::error title=Missing secret::$secret_name is not configured."
+              missing=1
+            fi
+          done
           if [[ "$missing" -ne 0 ]]; then
-            echo "::error::Unity Personal requires all three repository Actions secrets. See docs/BUILD_ON_GITHUB.md."
+            {
+              echo "## APK não compilado"
+              echo
+              echo "O build foi interrompido antes de iniciar porque faltam Secrets do Unity."
+              echo "Configure UNITY_LICENSE, UNITY_EMAIL e UNITY_PASSWORD em Settings > Secrets and variables > Actions."
+              echo "Não coloque esses valores em arquivos, commits, Issues ou mensagens."
+              echo "Consulte docs/BUILD_ON_GITHUB.md para obter a licença Personal e configurá-la."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Nenhum APK foi gerado. Configure os três Secrets obrigatórios e execute novamente."
             exit 1
           fi
           echo "Required Unity secrets are present. Their values were not printed."
@@ -50,7 +52,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           lfs: true
           fetch-depth: 0
@@ -93,7 +95,7 @@ jobs:
           sha256sum "$APK"
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: KAIRO-Ecos-do-Ki-APK
           path: build/Android/KAIRO-Ecos-do-Ki.apk
@@ -116,7 +118,7 @@ jobs:
 
       - name: Upload Unity diagnostics if build fails
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: KAIRO-Unity-Diagnostics
           path: |
