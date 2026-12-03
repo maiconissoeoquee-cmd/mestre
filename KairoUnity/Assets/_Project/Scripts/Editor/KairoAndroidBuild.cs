@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 
 namespace Kairo.EditorTools
 {
-    /// <summary>Prepara e gera um APK ARM64. Requer Android Build Support instalado no Unity Hub.</summary>
+    /// <summary>Prepara e gera APK ARM64. Requer os módulos Android instalados pelo Unity Hub.</summary>
     public static class KairoAndroidBuild
     {
         private const string PackageId = "com.kairo.ecosdoki";
@@ -36,8 +36,8 @@ namespace Kairo.EditorTools
             EditorUserBuildSettings.buildAppBundle = false;
             AssetDatabase.SaveAssets();
 
-            Debug.Log("Configuração Android aplicada: APK, IL2CPP, ARM64, orientação horizontal. " +
-                      "No Player Settings, confirme Active Input Handling = Both para os botões touch da UI.");
+            Debug.Log("Configuração Android aplicada: APK, IL2CPP, ARM64 e orientação horizontal. " +
+                      "Confirme Active Input Handling = Both em Edit > Project Settings > Player.");
         }
 
         [MenuItem("KAIRO/Android/2 - Gerar APK")]
@@ -49,14 +49,21 @@ namespace Kairo.EditorTools
                 return;
             }
 
+            // A troca de plataforma pode recarregar o domínio do Editor.
+            // Por segurança, não iniciamos BuildPlayer no mesmo clique da troca.
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
             {
-                bool switched = EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+                bool switched = EditorUserBuildSettings.SwitchActiveBuildTarget(
+                    BuildTargetGroup.Android, BuildTarget.Android);
+
                 if (!switched)
                 {
                     Debug.LogError("Não foi possível trocar para Android. Confira os módulos instalados no Unity Hub.");
                     return;
                 }
+
+                Debug.Log("Plataforma alterada para Android. Aguarde o Editor terminar a importação e execute KAIRO > Android > 2 - Gerar APK novamente.");
+                return;
             }
 
             string[] scenes = EditorBuildSettings.scenes
@@ -66,7 +73,7 @@ namespace Kairo.EditorTools
 
             if (scenes.Length == 0)
             {
-                Debug.LogError("Nenhuma cena habilitada. Use KAIRO > World > Gerar cena inicial Hoshimura primeiro.");
+                Debug.LogError("Nenhuma cena habilitada. Execute KAIRO > World > Gerar cena inicial Hoshimura primeiro.");
                 return;
             }
 
@@ -82,9 +89,10 @@ namespace Kairo.EditorTools
             };
 
             BuildReport report = BuildPipeline.BuildPlayer(options);
+
             if (report.summary.result == BuildResult.Succeeded)
             {
-                Debug.Log("APK criado com sucesso em: " + Path.GetFullPath(OutputPath) +
+                Debug.Log("APK criado: " + Path.GetFullPath(OutputPath) +
                           " | Tamanho: " + (report.summary.totalSize / (1024f * 1024f)).ToString("F1") + " MB");
             }
             else
